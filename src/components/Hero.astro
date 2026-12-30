@@ -18,7 +18,7 @@ const first = swatches[0];
 	</header>
 
 	<div class="intro">
-		<h1>Van kaal naar kunstwerk</h1>
+		<h1><span class="small">van kaal naar</span> <span class="large">kunstwerk</span></h1>
 		<p>
 			Kunstige schilderingen op je muur, met de hand geschilderd. Ze versterken je branding en de sfeer van je
 			zaak, van koffiehuis tot kinderdagverblijf. Op één muur of een gehele ruimte van top tot teen.
@@ -137,6 +137,20 @@ const first = swatches[0];
 
 	h1 {
 		font-size: clamp(2.4rem, 13vw, 5.5rem);
+	}
+
+	h1 span {
+		display: block;
+		white-space: nowrap;
+	}
+
+	/* Measured in Gill Sans Bold, so both lines start and end at the same point. */
+	.small {
+		font-size: 0.804em;
+	}
+
+	.large {
+		margin-left: -0.02em;
 	}
 
 	.intro p {
