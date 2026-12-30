@@ -256,12 +256,21 @@ const first = swatches[0];
 			min-height: min(100vh, 62rem);
 		}
 
+		/* Same columns as the hero, so the logo starts at the left edge of the photo. */
 		header {
+			display: grid;
 			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			gap: 0;
+			padding-inline: 0;
+		}
+
+		nav {
+			padding-left: var(--gutter);
 		}
 
 		.logo {
-			width: 46%;
+			width: calc(100% - var(--gutter));
 		}
 
 		.intro,
