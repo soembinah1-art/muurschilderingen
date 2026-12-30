@@ -1,6 +1,8 @@
 # Muurschilderingen
 
-Website about murals ("muurschilderingen"), built with Astro as a fully static site and hosted on Netlify. Site text is in Dutch (`lang="nl"`).
+Portfolio site for commissioning murals ("muurschilderingen"). It shows existing work so that visitors get in touch to commission a mural of their own. Design and content choices should serve those two things: showing the murals well, and making it easy to enquire.
+
+Built with Astro as a fully static site and hosted on Netlify. Site text is in Dutch (`lang="nl"`).
 
 The site is at the setup stage: a placeholder homepage and a 404 page. Update this file as the pages and content take shape.
 
