@@ -8,19 +8,11 @@ export default defineConfig({
 	site: process.env.URL ?? 'http://localhost:4321',
 	// Downloaded at build time and served from our own domain.
 	fonts: [
+		// Stand-in for devices without Gill Sans, see global.css.
 		{
 			provider: fontProviders.google(),
-			name: 'Dela Gothic One',
-			cssVariable: '--font-display',
-			weights: [400],
-			styles: ['normal'],
-			subsets: ['latin'],
-			fallbacks: ['Arial Black', 'sans-serif'],
-		},
-		{
-			provider: fontProviders.google(),
-			name: 'Albert Sans',
-			cssVariable: '--font-body',
+			name: 'Cabin',
+			cssVariable: '--font-cabin',
 			weights: ['400 700'],
 			styles: ['normal'],
 			subsets: ['latin'],
