@@ -4,9 +4,26 @@
 	box-sizing: border-box;
 }
 
+:root {
+	color-scheme: light;
+	--yellow: #f6cf12;
+	--plum: #2b0c14;
+	--crimson: #7d0d2a;
+	--blush: #ffdcd4;
+	--gutter: clamp(1.25rem, 4vw, 4rem);
+	--band: clamp(4rem, 9vw, 8rem);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
 body {
 	margin: 0;
-	font-family: system-ui, sans-serif;
+	background: #fff;
+	color: var(--plum);
+	font-family: var(--font-body);
+	font-size: 1.0625rem;
 	line-height: 1.6;
 }
 
@@ -18,8 +35,78 @@ video {
 	height: auto;
 }
 
-main {
-	max-width: 70rem;
-	margin-inline: auto;
-	padding: 2rem 1.25rem;
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h1,
+h2 {
+	font-family: var(--font-display);
+	font-weight: 400;
+	line-height: 1.12;
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: clamp(1.75rem, 3.6vw, 3rem);
+}
+
+p {
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.button {
+	display: inline-block;
+	padding: 0.85rem 1.5rem;
+	border: 0;
+	background: var(--button-bg, var(--plum));
+	color: var(--button-ink, #fff);
+	font: 700 1.0625rem/1.3 var(--font-body);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.button:hover {
+	text-decoration: underline;
+}
+
+/* A page with a single message, such as the 404 and thank-you pages. */
+.message {
+	display: grid;
+	align-content: center;
+	justify-items: start;
+	gap: 1.5rem;
+	min-height: 100vh;
+	min-height: 100svh;
+	padding: var(--gutter);
+	background: var(--yellow);
+}
+
+.message h1 {
+	font-size: clamp(2rem, 6vw, 4rem);
+	overflow-wrap: anywhere;
+}
+
+.message p {
+	max-width: 34rem;
+	font-size: 1.1875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 }

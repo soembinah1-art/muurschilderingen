@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { surfwinkelMural as mural } from '../data/murals';
+---
+
+<section id="over" aria-labelledby="over-titel">
+	<Image
+		src={mural.image}
+		alt=""
+		widths={[600, 1000, 1536]}
+		sizes="(min-width: 900px) 50vw, 100vw"
+	/>
+	<div class="text">
+		<h2 id="over-titel">Ik ben Soe Stein</h2>
+		<p>
+			Ik werk zeven jaar in de filmindustrie, met ervaring in set design, art direction, decorschilderen en grafisch
+			ontwerp.
+			Op een filmset moet een ruimte meteen iets vertellen. Dat wil ik ook met de muren in jouw zaak.
+		</p>
+		<p>
+			In een muurschildering komt al die ervaring samen: de juiste compositie bedenken, kleuren kiezen en vormen en
+			structuren vinden die bij je concept passen. Daarna schilder ik het ontwerp zelf, met de hand.
+		</p>
+	</div>
+</section>
+
+<style>
+	section {
+		display: grid;
+	}
+
+	img {
+		width: 100%;
+		height: 80vw;
+		object-fit: cover;
+		object-position: 0 0;
+	}
+
+	.text {
+		display: grid;
+		align-content: center;
+		gap: 1.5rem;
+		padding: var(--band) var(--gutter);
+	}
+
+	p {
+		max-width: 36rem;
+		font-size: 1.1875rem;
+	}
+
+	@media (min-width: 900px) {
+		section {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+
+		img {
+			height: 100%;
+			min-height: 40rem;
+		}
+	}
+</style>

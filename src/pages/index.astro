@@ -1,8 +1,37 @@
 ---
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Gallery from '../components/Gallery.astro';
+import Hero from '../components/Hero.astro';
+import Process from '../components/Process.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Muurschilderingen">
-	<h1>Muurschilderingen</h1>
-	<p>Deze website is in aanbouw.</p>
+<Layout
+	title="Muurschilderingen voor je zaak | Soe Stein"
+	description="Soe Stein ontwerpt en schildert muurschilderingen voor onder meer koffiehuizen, winkels en kinderdagverblijven. Met de hand geschilderd, passend bij je branding en de sfeer van de ruimte."
+>
+	<main>
+		<Hero />
+		<Gallery />
+		<Process />
+		<About />
+		<Contact />
+	</main>
+	<footer>
+		<p>Soe Stein, muurschilderingen</p>
+		<a href="#">Naar boven</a>
+	</footer>
 </Layout>
+
+<style>
+	footer {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 2rem;
+		padding: 1.5rem var(--gutter);
+		background: var(--plum);
+		color: var(--blush);
+	}
+</style>

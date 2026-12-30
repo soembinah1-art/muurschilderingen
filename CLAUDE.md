@@ -4,7 +4,7 @@ Portfolio site for commissioning murals ("muurschilderingen"). It shows existing
 
 Built with Astro as a fully static site and hosted on Netlify. Site text is in Dutch (`lang="nl"`).
 
-The site is at the setup stage: a placeholder homepage and a 404 page. Update this file as the pages and content take shape.
+The site is a one-page portfolio for Soe Stein: opener with a wall colour picker, gallery, way of working, about and an enquiry form. There is also a thank-you page (`/bedankt/`) and a 404 page. Each homepage section is a component in `src/components/`.
 
 ## Git workflow
 
@@ -18,6 +18,10 @@ The site is at the setup stage: a placeholder homepage and a 404 page. Update th
 - Every page uses `src/layouts/Layout.astro`, which sets the title, description and social tags.
 - Styling is plain CSS. Global styles are in `src/styles/global.css`; page or component styles go in that file's `<style>` block.
 - Put photos in `src/assets/` and render them with Astro's `<Image />` so they are optimised. Use `public/` only for files that must be served unchanged.
+- Mural photos are in `src/assets/murals/`. Their captions, alt text, gallery rows and opener colours are in `src/data/murals.ts`; add new work there.
+- Site copy is written in the first person and addresses the visitor as "je".
+- The enquiry form uses Netlify Forms, which reads it from the built HTML. Form detection must be enabled in the Netlify dashboard.
+- Fonts are configured in `astro.config.mjs` and served from our own domain.
 - Netlify settings belong in `netlify.toml`, and the Node version in `.nvmrc`.
 - Don't run `npm audit fix --force`: it downgrades Astro to an old major version.
 

@@ -1,0 +1,257 @@
+---
+import { Image } from 'astro:assets';
+import { swatches } from '../data/murals';
+
+const first = swatches[0];
+---
+
+<div class="hero" style={`--paint:${first.paint};--ink:${first.ink}`}>
+	<header>
+		<a class="name" href="/">Soe Stein</a>
+		<nav aria-label="Hoofdmenu">
+			<a href="#werk">Werk</a>
+			<a href="#werkwijze">Werkwijze</a>
+			<a href="#over">Over</a>
+			<a href="#contact">Contact</a>
+		</nav>
+	</header>
+
+	<div class="intro">
+		<h1>Ik schilder muren die bij je zaak passen</h1>
+		<p>
+			Handgeschilderde muurschilderingen die je branding en de sfeer van de ruimte versterken. Van koffiehuis tot
+			kinderdagverblijf.
+		</p>
+		<a class="button" href="#contact">Vraag een muurschildering aan</a>
+	</div>
+
+	<div class="picture">
+		{
+			swatches.map(({ mural, position }, i) => (
+				<Image
+					src={mural.image}
+					alt={mural.alt}
+					widths={[480, 800, 1200, 1600, 2000]}
+					sizes="(min-width: 900px) 58vw, 100vw"
+					loading={i === 0 ? 'eager' : 'lazy'}
+					fetchpriority={i === 0 ? 'high' : 'auto'}
+					style={`object-position:${position ?? '50% 50%'}`}
+					hidden={i !== 0}
+				/>
+			))
+		}
+	</div>
+
+	<fieldset class="fan" hidden>
+		<legend>Kies een muurkleur</legend>
+		<div class="chips">
+			{
+				swatches.map(({ mural, paint, ink }, i) => (
+					<label style={`--chip:${paint}`}>
+						<input type="radio" name="muurkleur" value={i} checked={i === 0} data-paint={paint} data-ink={ink} />
+						<span class="sr">{mural.space}</span>
+					</label>
+				))
+			}
+		</div>
+		<p class="chosen" aria-hidden="true">{first.mural.space}</p>
+	</fieldset>
+</div>
+
+<script>
+	const hero = document.querySelector<HTMLElement>('.hero')!;
+	const fan = hero.querySelector<HTMLFieldSetElement>('.fan')!;
+	const images = hero.querySelectorAll<HTMLImageElement>('.picture img');
+	const chosen = hero.querySelector<HTMLElement>('.chosen')!;
+
+	const show = (input: HTMLInputElement) => {
+		images.forEach((image, i) => (image.hidden = i !== Number(input.value)));
+		hero.style.setProperty('--paint', input.dataset.paint!);
+		hero.style.setProperty('--ink', input.dataset.ink!);
+		chosen.textContent = input.parentElement!.textContent!.trim();
+	};
+
+	fan.hidden = false;
+	fan.addEventListener('change', (event) => show(event.target as HTMLInputElement));
+
+	// Browsers can restore an earlier choice after a reload.
+	const restored = fan.querySelector<HTMLInputElement>('input:checked');
+	if (restored) show(restored);
+</script>
+
+<style>
+	.hero {
+		--button-bg: var(--ink);
+		--button-ink: var(--paint);
+		display: grid;
+		background: var(--paint);
+		color: var(--ink);
+		transition: background-color 0.35s;
+	}
+
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0 1.5rem;
+		padding: 1rem var(--gutter);
+	}
+
+	.name {
+		padding-block: 0.5rem;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		gap: clamp(0.9rem, 1.6vw, 1.5rem);
+	}
+
+	nav a {
+		padding-block: 0.6rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		text-decoration: underline;
+	}
+
+	.intro {
+		display: grid;
+		align-content: center;
+		justify-items: start;
+		gap: 1.5rem;
+		padding: 1.25rem var(--gutter) 2rem;
+	}
+
+	h1 {
+		font-size: clamp(2.1rem, 4.1vw, 4.25rem);
+	}
+
+	.intro p {
+		max-width: 32rem;
+		font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+	}
+
+	.picture {
+		position: relative;
+		height: 105vw;
+		max-height: 75vh;
+	}
+
+	.picture img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.picture img[hidden] {
+		display: none;
+	}
+
+	.fan {
+		min-width: 0;
+		margin: 0;
+		padding: 1.25rem var(--gutter) 1.75rem;
+		border: 0;
+	}
+
+	.fan legend {
+		float: left;
+		padding: 0;
+		font-weight: 600;
+	}
+
+	.chosen {
+		text-align: right;
+	}
+
+	.fan[hidden] {
+		display: none;
+	}
+
+	.fan:not([hidden]) {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0.6rem 1rem;
+	}
+
+	.chips {
+		display: flex;
+		grid-column: 1 / -1;
+		grid-row: 2;
+		border: 2px solid var(--ink);
+	}
+
+	.chips label {
+		position: relative;
+		flex: 1;
+		height: 3.25rem;
+		background: var(--chip);
+		cursor: pointer;
+	}
+
+	.chips input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	.chips label:has(:checked)::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		height: 0.6rem;
+		background: var(--ink);
+	}
+
+	.chips label:has(:focus-visible) {
+		z-index: 1;
+		outline: 3px solid var(--ink);
+		outline-offset: 4px;
+	}
+
+	.sr {
+		position: absolute;
+		overflow: hidden;
+		width: 1px;
+		height: 1px;
+		clip-path: inset(50%);
+	}
+
+	@media (min-width: 900px) {
+		.hero {
+			grid-template: auto 1fr auto / minmax(0, 42fr) minmax(0, 58fr);
+			min-height: min(100vh, 62rem);
+		}
+
+		header,
+		.intro,
+		.fan {
+			grid-column: 1;
+			padding-inline: clamp(1.5rem, 3vw, 4rem);
+		}
+
+		.picture {
+			grid-area: 1 / 2 / 4 / 3;
+			height: auto;
+			max-height: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero {
+			transition: none;
+		}
+	}
+</style>

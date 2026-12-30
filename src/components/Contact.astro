@@ -1,0 +1,120 @@
+---
+// Netlify Forms picks this form up from the built HTML at deploy time.
+// Submissions show up in the Netlify dashboard under Forms.
+---
+
+<section id="contact" aria-labelledby="contact-titel">
+	<div class="text">
+		<h2 id="contact-titel">Vertel me over je muur</h2>
+		<p>
+			Laat weten wat voor zaak je hebt en om welke ruimte het gaat. Een precies idee is nog niet nodig. Ik bel je om
+			kennis te maken, en als het klikt kom ik langs.
+		</p>
+	</div>
+
+	<form name="aanvraag" method="POST" action="/bedankt/" data-netlify="true" netlify-honeypot="website">
+		<input type="hidden" name="form-name" value="aanvraag" />
+		<p class="trap" aria-hidden="true">
+			<label>Niet invullen <input name="website" tabindex="-1" autocomplete="off" /></label>
+		</p>
+		<div class="field">
+			<label for="naam">Naam</label>
+			<input id="naam" name="naam" autocomplete="name" required />
+		</div>
+		<div class="field">
+			<label for="zaak">Zaak en plaats</label>
+			<input id="zaak" name="zaak" autocomplete="organization" />
+		</div>
+		<div class="field">
+			<label for="telefoon">Telefoonnummer</label>
+			<input id="telefoon" name="telefoon" type="tel" autocomplete="tel" required />
+		</div>
+		<div class="field">
+			<label for="email">E-mailadres</label>
+			<input id="email" name="email" type="email" autocomplete="email" required />
+		</div>
+		<div class="field wide">
+			<label for="bericht">Over de ruimte</label>
+			<textarea id="bericht" name="bericht" rows="5" required></textarea>
+		</div>
+		<div class="wide">
+			<button class="button" type="submit">Verstuur aanvraag</button>
+		</div>
+	</form>
+</section>
+
+<style>
+	section {
+		--button-bg: var(--yellow);
+		--button-ink: var(--plum);
+		display: grid;
+		gap: 2.5rem clamp(3rem, 7vw, 8rem);
+		padding: var(--band) var(--gutter);
+		background: var(--crimson);
+		color: var(--blush);
+	}
+
+	.text {
+		display: grid;
+		align-content: start;
+		gap: 1.5rem;
+	}
+
+	.text p {
+		max-width: 32rem;
+		font-size: 1.1875rem;
+	}
+
+	form {
+		display: grid;
+		gap: 1.25rem 1.5rem;
+	}
+
+	.trap {
+		position: absolute;
+		left: -9999px;
+	}
+
+	.field label {
+		display: block;
+		margin-bottom: 0.35rem;
+		font-weight: 600;
+	}
+
+	.field input,
+	.field textarea {
+		display: block;
+		width: 100%;
+		min-height: 3.25rem;
+		padding: 0.75rem 0.9rem;
+		border: 0;
+		border-radius: 0;
+		background: #fff;
+		color: var(--plum);
+		font: inherit;
+	}
+
+	.field textarea {
+		resize: vertical;
+	}
+
+	.field :focus-visible {
+		outline-color: var(--yellow);
+	}
+
+	@media (min-width: 560px) {
+		form {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.wide {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (min-width: 1000px) {
+		section {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		}
+	}
+</style>

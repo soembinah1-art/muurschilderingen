@@ -1,0 +1,95 @@
+---
+const steps = [
+	{
+		title: 'Kennismaken',
+		text: 'Na je aanvraag bellen we. Je vertelt over je zaak en wat je zoekt, en we merken of het klikt.',
+	},
+	{
+		title: 'De ruimte bekijken',
+		text: 'Ik kom langs met een kleurenwaaier. We bespreken het concept van je zaak, wat de muur moet uitstralen en de planning. Ik maak foto’s en meet de muren op.',
+	},
+	{
+		title: 'Drie schetsen',
+		text: 'Ik maak drie schetsen en kom terug om ze met je te bespreken, in de ruimte waar het om gaat.',
+	},
+	{
+		title: 'Definitief ontwerp',
+		text: 'Met jouw reactie op de schetsen werk ik het definitieve ontwerp uit. Pas als jij akkoord bent, gaan we verder.',
+	},
+	{
+		title: 'Voorbereiden',
+		text: 'Ik koop de verf die bij de muur past, maak de ruimte klaar en regel wat er nodig is, zoals een steiger.',
+	},
+	{
+		title: 'Schilderen en opleveren',
+		text: 'Ik schilder het ontwerp met de hand op de muur. Je krijgt de ruimte schoon en helemaal af terug.',
+	},
+];
+---
+
+<section id="werkwijze" aria-labelledby="werkwijze-titel">
+	<h2 id="werkwijze-titel">Van eerste telefoontje tot schone oplevering</h2>
+	<ol>
+		{
+			steps.map(({ title, text }, i) => (
+				<li>
+					<span class="number" aria-hidden="true">{i + 1}</span>
+					<h3>{title}</h3>
+					<p>{text}</p>
+				</li>
+			))
+		}
+	</ol>
+</section>
+
+<style>
+	section {
+		padding: var(--band) var(--gutter);
+		background: var(--yellow);
+	}
+
+	h2 {
+		max-width: 18em;
+	}
+
+	ol {
+		margin: clamp(2rem, 5vw, 4rem) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: 3.5rem minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0.35rem 0;
+		padding-block: 1.4rem;
+		border-top: 2px solid var(--plum);
+	}
+
+	.number {
+		font-family: var(--font-display);
+		font-size: 1.75rem;
+		line-height: 1.2;
+	}
+
+	h3 {
+		font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+		line-height: 1.2;
+	}
+
+	p {
+		grid-column: 2;
+		max-width: 38rem;
+	}
+
+	@media (min-width: 800px) {
+		li {
+			grid-template-columns: minmax(4rem, 1fr) minmax(0, 4fr) minmax(0, 5fr);
+		}
+
+		p {
+			grid-column: 3;
+		}
+	}
+</style>

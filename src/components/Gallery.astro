@@ -1,0 +1,235 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { rows, type Mural } from '../data/murals';
+
+const full = async (mural: Mural) =>
+	(await getImage({ src: mural.image, width: Math.min(mural.image.width, 2000), quality: 85 })).src;
+
+const gallery = await Promise.all(
+	rows.map((row) => {
+		const total = row.reduce((sum, { image }) => sum + image.width / image.height, 0);
+		return Promise.all(
+			row.map(async (mural) => {
+				const ratio = mural.image.width / mural.image.height;
+				return { mural, ratio, share: Math.ceil((ratio / total) * 100), href: await full(mural) };
+			}),
+		);
+	}),
+);
+---
+
+<section id="werk" aria-labelledby="werk-titel">
+	<div class="head">
+		<h2 id="werk-titel">Elke ruimte een eigen ontwerp</h2>
+		<p>
+			Ieder ontwerp begint bij het concept van de zaak. Daar zoek ik de compositie, kleuren, vormen en structuren
+			bij.
+		</p>
+	</div>
+
+	{
+		gallery.map((row) => (
+			<div class:list={['row', `of-${row.length}`]}>
+				{row.map(({ mural, ratio, share, href }) => (
+					<figure style={`--ratio:${ratio.toFixed(4)}`}>
+						<a href={href} data-space={mural.space} data-design={mural.design}>
+							<Image
+								src={mural.image}
+								alt={mural.alt}
+								widths={[400, 700, 1000, 1400, 2000]}
+								sizes={`(min-width: 700px) ${share}vw, 100vw`}
+							/>
+						</a>
+						<figcaption>
+							<strong>{mural.space}</strong>
+							<span>{mural.design}</span>
+						</figcaption>
+					</figure>
+				))}
+			</div>
+		))
+	}
+</section>
+
+<dialog aria-label="Muurschildering vergroot">
+	<img alt="" />
+	<div class="bar">
+		<p aria-live="polite"><strong></strong> <span></span></p>
+		<div class="controls">
+			<button type="button" data-step="-1">Vorige</button>
+			<button type="button" data-step="1">Volgende</button>
+			<button type="button" data-close>Sluiten</button>
+		</div>
+	</div>
+</dialog>
+
+<script>
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('#werk figure a')];
+	const dialog = document.querySelector('dialog')!;
+	const large = dialog.querySelector('img')!;
+	let current = 0;
+
+	const show = (index: number) => {
+		current = (index + links.length) % links.length;
+		const link = links[current];
+		large.src = link.href;
+		large.alt = link.querySelector('img')!.alt;
+		dialog.querySelector('strong')!.textContent = link.dataset.space!;
+		dialog.querySelector('span')!.textContent = link.dataset.design!;
+	};
+
+	links.forEach((link, i) =>
+		link.addEventListener('click', (event) => {
+			// Leave "open in new tab" to the browser.
+			if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+			event.preventDefault();
+			show(i);
+			dialog.showModal();
+		}),
+	);
+
+	dialog.addEventListener('click', (event) => {
+		const target = event.target as HTMLElement;
+		if (target.dataset.step) show(current + Number(target.dataset.step));
+		else if (target === dialog || 'close' in target.dataset) dialog.close();
+	});
+
+	dialog.addEventListener('keydown', (event) => {
+		if (event.key === 'ArrowLeft') show(current - 1);
+		if (event.key === 'ArrowRight') show(current + 1);
+	});
+
+	dialog.addEventListener('close', () => links[current].focus());
+</script>
+
+<style>
+	section {
+		--gap: clamp(0.75rem, 1.6vw, 1.5rem);
+		padding: var(--band) var(--gutter);
+	}
+
+	.head {
+		display: grid;
+		gap: 1rem 4rem;
+		margin-bottom: clamp(2rem, 5vw, 4rem);
+	}
+
+	.head p {
+		max-width: 34rem;
+		font-size: 1.1875rem;
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--gap);
+	}
+
+	.row + .row {
+		margin-top: clamp(1.5rem, 3vw, 2.5rem);
+	}
+
+	figure {
+		flex: 1 1 100%;
+		min-width: 0;
+		margin: 0;
+	}
+
+	figure a {
+		display: block;
+		cursor: zoom-in;
+	}
+
+	figure img {
+		width: 100%;
+	}
+
+	figcaption {
+		padding-top: 0.65rem;
+		line-height: 1.4;
+	}
+
+	figcaption strong,
+	figcaption span {
+		display: block;
+	}
+
+	@media (max-width: 699px) {
+		/* Phones: the last two of a longer row sit side by side. */
+		.of-3 figure:nth-last-child(-n + 2),
+		.of-4 figure:nth-last-child(-n + 2) {
+			flex: var(--ratio) 1 0;
+		}
+	}
+
+	@media (min-width: 700px) {
+		.head {
+			grid-template-columns: 1.2fr 1fr;
+			align-items: end;
+		}
+
+		.row {
+			flex-wrap: nowrap;
+		}
+
+		/* Growing by aspect ratio gives every image in the row the same height. */
+		figure {
+			flex: var(--ratio) 1 0;
+		}
+	}
+
+	dialog {
+		width: 100vw;
+		max-width: none;
+		height: 100vh;
+		height: 100dvh;
+		max-height: none;
+		padding: 1rem;
+		border: 0;
+		background: var(--plum);
+		color: #fff;
+	}
+
+	dialog[open] {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		gap: 1rem;
+	}
+
+	dialog img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 2rem;
+	}
+
+	.bar span {
+		margin-left: 0.5rem;
+	}
+
+	.controls {
+		display: flex;
+		gap: 0.5rem;
+	}
+
+	.controls button {
+		min-height: 2.75rem;
+		padding: 0.5rem 1rem;
+		border: 0;
+		background: var(--yellow);
+		color: var(--plum);
+		font: 700 1rem var(--font-body);
+		cursor: pointer;
+	}
+
+	.controls button:focus-visible {
+		outline-color: #fff;
+	}
+</style>
