@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Logo from '../assets/logo.svg';
 import { swatches } from '../data/murals';
 
 const first = swatches[0];
@@ -7,13 +8,13 @@ const first = swatches[0];
 
 <div class="hero" style={`--paint:${first.paint};--ink:${first.ink}`}>
 	<header>
-		<a class="name" href="/">Soe Stein</a>
 		<nav aria-label="Hoofdmenu">
 			<a href="#werk">Werk</a>
 			<a href="#werkwijze">Werkwijze</a>
 			<a href="#over">Over</a>
 			<a href="#contact">Contact</a>
 		</nav>
+		<a class="logo" href="/" aria-label="Soe Stein Muurschilderingen, homepage"><Logo aria-hidden="true" /></a>
 	</header>
 
 	<div class="intro">
@@ -91,18 +92,24 @@ const first = swatches[0];
 
 	header {
 		display: flex;
-		flex-wrap: wrap;
+		/* On narrow screens the logo moves above the menu. */
+		flex-wrap: wrap-reverse;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0 1.5rem;
 		padding: 1rem var(--gutter);
 	}
 
-	.name {
-		padding-block: 0.5rem;
-		font-family: var(--font-display);
-		font-size: 1.25rem;
-		text-decoration: none;
+	.logo {
+		display: block;
+		width: 100%;
+		max-width: 30rem;
+		padding-block: 0.6rem;
+	}
+
+	.logo :global(svg) {
+		width: 100%;
+		height: auto;
 	}
 
 	nav {
@@ -235,11 +242,17 @@ const first = swatches[0];
 			min-height: min(100vh, 62rem);
 		}
 
-		header,
+		header {
+			grid-column: 1 / -1;
+		}
+
+		.logo {
+			width: 46%;
+		}
+
 		.intro,
 		.fan {
 			grid-column: 1;
-			padding-inline: clamp(1.5rem, 3vw, 4rem);
 		}
 
 		h1 {
@@ -247,7 +260,7 @@ const first = swatches[0];
 		}
 
 		.picture {
-			grid-area: 1 / 2 / 4 / 3;
+			grid-area: 2 / 2 / 4 / 3;
 			height: auto;
 			max-height: none;
 		}

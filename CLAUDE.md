@@ -22,6 +22,7 @@ The site is a one-page portfolio for Soe Stein: opener with a wall colour picker
 - Positioning: "stap in een schilderij", work between art and interior design, from a single wall to a full 360-degree room.
 - Site copy is written in the first person and addresses the visitor as "je".
 - The enquiry form uses Netlify Forms, which reads it from the built HTML. Form detection must be enabled in the Netlify dashboard.
+- `src/assets/logo.svg` is the handwritten logo, traced from Soe's own lettering. It takes the text colour of its surroundings.
 - Fonts are configured in `astro.config.mjs` and served from our own domain.
 - Netlify settings belong in `netlify.toml`, and the Node version in `.nvmrc`.
 - Don't run `npm audit fix --force`: it downgrades Astro to an old major version.
