@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import { scope } from '../data/murals';
+
+const options = [
+	{
+		mural: scope.wall,
+		position: '40% 30%',
+		title: 'Eén muur',
+		text: 'Een schildering op één wand geeft de hele ruimte een ander karakter.',
+	},
+	{
+		mural: scope.room,
+		position: '50% 20%',
+		title: '360 graden',
+		text: 'Een ontwerp voor de hele ruimte, met alle muren en als je wilt ook het plafond. Je gasten zijn dan helemaal omringd door de schildering.',
+	},
+];
+---
+
+<section aria-labelledby="omvang-titel">
+	<h2 id="omvang-titel">Omringd door schilderingen</h2>
+	<p class="lead">
+		Mijn werk zit tussen kunst en interieurontwerp in. Je kijkt niet alleen naar een schildering, je zit erin.
+	</p>
+	{
+		options.map(({ mural, position, title, text }) => (
+			<div class="option">
+				<Image
+					src={mural.image}
+					alt={mural.alt}
+					widths={[480, 800, 1200, 1900]}
+					sizes="(min-width: 700px) 50vw, 100vw"
+					style={`object-position:${position}`}
+				/>
+				<h3>{title}</h3>
+				<p>{text}</p>
+			</div>
+		))
+	}
+</section>
+
+<style>
+	section {
+		display: grid;
+		gap: 1.25rem clamp(0.75rem, 1.6vw, 1.5rem);
+		padding: var(--band) var(--gutter);
+		background: var(--crimson);
+		color: var(--blush);
+	}
+
+	.lead {
+		max-width: 34rem;
+		font-size: 1.1875rem;
+	}
+
+	.option {
+		margin-top: clamp(1rem, 3vw, 2.5rem);
+	}
+
+	img {
+		width: 100%;
+		aspect-ratio: 5 / 4;
+		object-fit: cover;
+	}
+
+	h3 {
+		margin: 1.25rem 0 0.4rem;
+		font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+		line-height: 1.2;
+	}
+
+	.option p {
+		max-width: 34rem;
+	}
+
+	@media (min-width: 700px) {
+		section {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		h2,
+		.lead {
+			align-self: end;
+		}
+	}
+</style>

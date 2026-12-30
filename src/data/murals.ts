@@ -123,5 +123,8 @@ export const swatches: { mural: Mural; paint: string; ink: string; position?: st
 	{ mural: m.kinderdagverblijf, paint: '#cfe3f1', ink: '#4a1560', position: '55% 30%' },
 ];
 
+/** Examples for one painted wall and for a design that surrounds you. */
+export const scope = { wall: m.cocktailbar as Mural, room: m.kaaswinkel as Mural };
+
 export const surfwinkelMural: Mural = m.surfwinkel;
 export const shareImage = hengelsportzaak;
